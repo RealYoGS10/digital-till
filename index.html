@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Till — Play Restaurant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Digital Till</h1>
+    <div class="controls">
+      <label class="tax-label">Tax % <input id="tax" type="number" min="0" value="10" /></label>
+      <button id="clearAll" class="small">Clear</button>
+      <button id="printReceipt" class="small">Print Receipt</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="shop">
+      <h2>Menu</h2>
+
+      <div class="category" id="meals">
+        <h3>Meals</h3>
+        <div class="item-row" data-name="Hotdogs" data-price="6.00">
+          <div class="icon" aria-hidden="true">{HOTDOG}</div>
+          <div class="label">Hotdogs <div class="desc">Kids favourite</div></div>
+          <div class="price">£6.00</div>
+        </div>
+
+        <div class="item-row" data-name="Fish & Chips" data-price="10.90">
+          <div class="icon" aria-hidden="true">{FISH}</div>
+          <div class="label">Fish &amp; Chips <div class="desc">Served hot</div></div>
+          <div class="price">£10.90</div>
+        </div>
+      </div>
+
+      <div class="category" id="snacks">
+        <h3>Snacks</h3>
+        <div class="item-row" data-name="Soup" data-price="4.50">
+          <div class="icon" aria-hidden="true">{SOUP}</div>
+          <div class="label">Soup <div class="desc">Warm & cozy</div></div>
+          <div class="price">£4.50</div>
+        </div>
+
+        <div class="item-row" data-name="Fries" data-price="3.00">
+          <div class="icon" aria-hidden="true">{FRIES}</div>
+          <div class="label">Fries <div class="desc">Crispy</div></div>
+          <div class="price">£3.00</div>
+        </div>
+      </div>
+
+      <div class="category" id="drinks">
+        <h3>Drinks</h3>
+        <div class="item-row" data-name="Eggs" data-price="2.50">
+          <div class="icon" aria-hidden="true">{EGGS}</div>
+          <div class="label">Eggs <div class="desc">Boiled/fried</div></div>
+          <div class="price">£2.50</div>
+        </div>
+
+        <div class="item-row" data-name="Bread" data-price="1.50">
+          <div class="icon" aria-hidden="true">{BREAD}</div>
+          <div class="label">Bread <div class="desc">Fresh</div></div>
+          <div class="price">£1.50</div>
+        </div>
+
+        <div class="item-row" data-name="Water" data-price="1.00">
+          <div class="icon" aria-hidden="true">{WATER}</div>
+          <div class="label">Water <div class="desc">Cold</div></div>
+          <div class="price">£1.00</div>
+        </div>
+      </div>
+
+      <div class="custom-add">
+        <input id="customName" placeholder="Item name (optional)" />
+        <input id="customPrice" placeholder="Price" type="number" step="0.01" />
+        <button id="addCustom">Add item</button>
+      </div>
+
+    </section>
+
+    <section class="till">
+      <h2>Order</h2>
+      <div id="cart" class="cart" aria-live="polite"></div>
+
+      <div class="qty-keypad">
+        <input id="qtyInput" type="number" min="1" value="1" />
+        <button id="addQty">Add Quantity</button>
+      </div>
+
+      <div class="totals">
+        <div>Subtotal: £<span id="subtotal">0.00</span></div>
+        <div>Tax: £<span id="taxAmt">0.00</span></div>
+        <div class="total">Total: £<span id="total">0.00</span></div>
+      </div>
+
+      <div class="payment">
+        <input id="amountPaid" placeholder="Amount paid" type="number" step="0.01" />
+        <button id="completeSale">Complete Sale</button>
+        <div id="changeDue" class="change" aria-live="polite"></div>
+      </div>
+
+      <div class="sales-log">
+        <h3>Saved sales</h3>
+        <div id="salesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Made for play — RealYoGS10 & sister</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
